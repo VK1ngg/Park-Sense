@@ -1,0 +1,35 @@
+#define trig1 3
+#define echo1 2
+
+long duration1, duration2;
+int distance1, distance2;
+const int ledVerde1 = 7;
+const int ledVermelho1 = 6;
+
+void setup(){
+  pinMode(trig1, OUTPUT);
+  pinMode(echo1, INPUT);
+  pinMode(ledVerde1, OUTPUT);
+  pinMode(ledVermelho1, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop(){
+  digitalWrite(trig1, LOW);
+  delayMicroseconds(5);
+  digitalWrite(trig1, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig1, LOW);
+
+  duration1 = pulseIn(echo1, HIGH);
+  distance1 = duration1 * 0.0345 / 2;
+
+  if (distance1 >= 150){
+	digitalWrite(ledVerde1, HIGH);
+    digitalWrite(ledVermelho1, LOW);
+  } else {
+    digitalWrite(ledVerde1, LOW);
+    digitalWrite(ledVermelho1, HIGH);
+  }
+  delay(500);
+}
